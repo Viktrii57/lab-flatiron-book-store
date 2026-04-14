@@ -45,3 +45,41 @@ const bookStore = {
 
 // Write your code here!
 
+document.addEventListener("DOMContentLoaded", () => { 
+
+
+    const bookStoreTitle = document.getElementById("header");
+    bookStoreTitle.textContent = bookStore.name;
+
+// Book List
+
+    const bookList = document.querySelector("#book-list");
+
+// Loop
+
+    bookStore.books.forEach((book) => {
+
+        const bookContainer = document.createElement("li");
+        const bookTitle = document.createElement("h3");
+        const bookAuthor = document.createElement("p");
+        const bookImage = document.createElement("img");
+
+    
+        bookTitle.textContent = book.title;
+        bookAuthor.textContent = book.author;
+        bookImage.src = book.imageUrl;
+
+    // Append elements to container
+
+
+        bookContainer.appendChild(bookTitle);
+        bookContainer.appendChild(bookAuthor);
+        bookContainer.appendChild(bookImage);
+
+    // Append Container to list
+
+        bookList.appendChild(bookContainer);
+
+   });
+});
+
